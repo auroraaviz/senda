@@ -9,6 +9,8 @@ Aplicación web fullstack para organizar proyectos del ámbito académico. Cada 
 ## Probar la demo
 > **Aviso:** la demo usa planes gratuitos. El backend (Render) se duerme tras 15 minutos sin uso, así que la primera carga puede tardar hasta un par de minutos. La base de datos (Aiven) también puede apagarse por inactividad; si no carga, vuelve a intentarlo pasados unos minutos. La cuenta demo es compartida, así que no guardes datos personales.
 
+Los datos de la cuenta demo se restauran con node scripts/seed-demo.mjs (requiere las variables de entorno API_URL, DEMO_USER y DEMO_PASS).
+
 Puedes entrar sin registrarte:
 
 - **Usuario:** `demo`
