@@ -9,14 +9,15 @@ Aplicación web fullstack para organizar proyectos del ámbito académico. Cada 
 ## Probar la demo
 > **Aviso:** la demo usa planes gratuitos. El backend (Render) se duerme tras 15 minutos sin uso, así que la primera carga puede tardar hasta un par de minutos. La base de datos (Aiven) también puede apagarse por inactividad; si no carga, vuelve a intentarlo pasados unos minutos. La cuenta demo es compartida, así que no guardes datos personales.
 
-Los datos de la cuenta demo se restauran con node scripts/seed-demo.mjs (requiere las variables de entorno API_URL, DEMO_USER y DEMO_PASS).
-
 Puedes entrar sin registrarte:
 
 - **Usuario:** `demo`
 - **Contraseña:** `Demo-Senda-2026`
 
-![Listado de proyectos](docs/home.png)
+| Modo claro | Modo oscuro |
+|---|---|
+| ![Listado de proyectos](docs/home.png) | ![Listado en modo oscuro](docs/home-dark.png) |
+
 ![Detalle de proyecto con fases](docs/detalle.png)
 ![Calendario con fechas de fases](docs/calendario.png)
 
@@ -35,6 +36,7 @@ Puedes entrar sin registrarte:
 - Filtro por estado y orden por progreso, fecha de entrega o título
 - Calendario mensual con las fechas límite de las fases y las entregas de los proyectos; lo retrasado se marca en otro color
 - API documentada con OpenAPI/Swagger: [senda-backend-6bws.onrender.com/swagger-ui/index.html](https://senda-backend-6bws.onrender.com/swagger-ui/index.html). La documentación es pública a propósito; los endpoints siguen protegidos
+- Modo claro y oscuro, con selector en la cabecera
 
 ---
 
@@ -82,6 +84,7 @@ abrir CORS con credenciales en producción.
 senda/
 ├── BACKEND/            API REST (config, controller, dto, exception, mapper, model, repository, service)
 ├── FRONTEND/           Next.js (App Router), componentes y next.config.ts con los rewrites
+├── scripts/            seed-demo.mjs: restaura los datos de la cuenta demo
 └── docker-compose.yml  MySQL + backend + frontend con un comando
 ```
 
@@ -139,6 +142,16 @@ Con un archivo `FRONTEND/.env.local`:
 ```env
 BACKEND_URL=http://localhost:8080
 ```
+
+### Restaurar los datos de la demo
+
+El script borra y recrea los proyectos de la cuenta indicada, así que úsalo solo con la demo o con una cuenta de pruebas:
+
+```powershell
+$env:API_URL="http://localhost:8080"; $env:DEMO_USER="demo"; $env:DEMO_PASS="..."; node scripts/seed-demo.mjs
+```
+
+Requiere Node 18 o superior.
 
 ---
 
